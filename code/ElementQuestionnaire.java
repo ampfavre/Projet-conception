@@ -1,3 +1,5 @@
+package fr.ut2j.questionnaire.modele;
+
 import java.util.*;
 
 public abstract class ElementQuestionnaire {

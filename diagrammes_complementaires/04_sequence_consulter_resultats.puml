@@ -1,0 +1,32 @@
+@startuml
+title Diagramme de séquence - Consulter les résultats d'un questionnaire
+
+actor "Enquêteur" as E
+participant "PanneauResultats" as V
+participant "QuestionnaireControleur" as C
+participant "DepotSoumissions" as D
+participant "CalculateurStats" as K
+participant "q : Questionnaire (Composite)" as Q
+
+E -> V : choisir un questionnaire, cliquer sur Afficher
+V -> C : genererRapport(q)
+C -> D : getSoumissions(q.getId())
+D --> C : soumissions
+C -> K : calculer(q, soumissions)
+K -> Q : collecterQuestions(questions)
+note right of Q : parcours récursif\ndes sections
+Q --> K : questions dans l'ordre
+loop pour chaque question
+  alt question à choix
+    K -> K : compterSelections(question, propositions, soumissions)
+  else question ouverte
+    K -> K : textesRecus(question, soumissions)
+  end
+end
+create participant "rapport : RapportResultats" as R
+K -> R : new RapportResultats()
+K --> C : rapport
+C --> V : rapport
+V -> V : afficher le rapport par section
+caption Diagramme réalisé avec l'IA
+@enduml

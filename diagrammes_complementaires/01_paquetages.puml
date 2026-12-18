@@ -1,0 +1,38 @@
+@startuml
+title Diagramme de paquetages
+
+package "fr.ut2j.questionnaire" {
+  class Main
+  package "vue" {
+    class FenetrePrincipale
+    class PanneauConception
+    class QuestionnaireVue
+    class PanneauResultats
+  }
+  package "controleur" {
+    class QuestionnaireControleur
+  }
+  package "modele" {
+    abstract class ElementQuestionnaire
+    class SectionComposite
+    class Questionnaire
+    abstract class Question
+    class DepotSoumissions
+    class DepotQuestionnaires
+  }
+  package "stats" {
+    class CalculateurStats
+    class RapportResultats
+  }
+}
+
+Main ..> controleur
+Main ..> vue
+vue ..> controleur : appelle
+vue ..> modele : lit pour afficher
+vue ..> stats : affiche le rapport
+controleur ..> modele : modifie
+controleur ..> stats : demande le calcul
+stats ..> modele : lit
+caption Diagramme réalisé avec l'IA
+@enduml

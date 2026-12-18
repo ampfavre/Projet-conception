@@ -1,0 +1,53 @@
+OK     nouveau questionnaire fermé aux réponses
+OK     auteur enregistré
+OK     état affiché : EN CONSTRUCTION
+OK     titre vide refusé (Un questionnaire doit avoir un titre.)
+OK     questionnaire conservé dans le dépôt
+OK     3 questions collectées dans l'arborescence
+OK     S1 collecte aussi la question de sa sous-section
+OK     questions collectées dans l'ordre d'affichage
+OK     2 sections de premier niveau
+OK     validation récursive : les 2 questions obligatoires sont signalées
+OK     question descendue d'un rang
+OK     section de premier niveau déplacée
+OK     déplacement au-delà de la fin refusé (Impossible de déplacer l'élément plus loin.)
+OK     déplacement avant le début refusé (Impossible de déplacer l'élément plus loin.)
+OK     supprimer une sous-section supprime son contenu
+OK     élément déjà supprimé refusé (Cet élément n'appartient pas au questionnaire.)
+OK     un autre enquêteur ne peut pas ajouter de section (Seul l'auteur du questionnaire peut le modifier.)
+OK     un autre enquêteur ne peut pas ouvrir (Seul l'auteur du questionnaire peut le modifier.)
+OK     structure inchangée après les refus
+OK     question à choix avec une proposition refusée (Une question à choix doit avoir au moins deux propositions différentes.)
+OK     intitulé vide refusé (Une question doit avoir un intitulé.)
+OK     question hors section refusée (Choisissez la section qui contiendra la question.)
+OK     section d'un autre questionnaire refusée (Cet élément n'appartient pas au questionnaire.)
+OK     ouverture sans question refusée (Impossible d'ouvrir un questionnaire sans question.)
+OK     fermeture d'un questionnaire non ouvert refusée (Le questionnaire n'est pas ouvert.)
+OK     questionnaire ouvert
+OK     visible dans les questionnaires ouverts
+OK     modification d'un questionnaire ouvert refusée (Un questionnaire ouvert ne peut pas être modifié.)
+OK     questionnaire fermé
+OK     choix unique : un choix accepté
+OK     choix unique : deux choix refusés
+OK     proposition inexistante refusée
+OK     texte donné à une question à choix refusé
+OK     choix multiple : plusieurs choix acceptés
+OK     question facultative sans réponse acceptée
+OK     texte vide sur question obligatoire refusé
+OK     choix donné à une question ouverte refusé
+OK     doublons supprimés dans une réponse
+OK     soumission valide sans erreur
+OK     soumission enregistrée dans le dépôt
+OK     les deux questions obligatoires manquantes sont signalées
+OK     soumission refusée non enregistrée
+OK     réponse à un questionnaire jamais ouvert refusée
+OK     réponse à un questionnaire fermé refusée
+OK     soumission d'un autre questionnaire refusée
+OK     état affiché : FERMÉ après réponses
+OK     structure figée après réception de réponses (Le questionnaire a déjà reçu des réponses : sa structure ne peut plus changer.)
+OK     3 réponses reçues
+OK     sélections choix unique : A=1, B=2, C=0
+OK     sélections choix multiple : X=2, Y=0, Z=1
+OK     réponses textuelles dans l'ordre de réception
+
+Bilan : 51 test(s) réussi(s), 0 échec(s).

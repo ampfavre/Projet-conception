@@ -1,0 +1,28 @@
+@startuml
+title Diagramme de séquence - L'enquêteur ajoute une question dans une section
+
+actor "Enquêteur" as E
+participant "PanneauConception" as V
+participant "QuestionnaireControleur" as C
+participant "q : Questionnaire" as Q
+participant "parent : SectionComposite" as S
+participant "FenetrePrincipale" as F
+
+E -> V : sélectionner une section, remplir le formulaire
+V -> C : ajouterQuestion(q, parent, type, intitule, obligatoire, propositions, auteur)
+C -> C : verifierModifiable(q, auteur)
+alt auteur différent, questionnaire ouvert ou déjà répondu
+  C --> V : IllegalStateException
+  V -> F : afficherErreur(message)
+else modification autorisée
+  C -> C : trouverParent(q, parent)
+  create participant "question : Question" as QU
+  C -> QU : new QuestionChoixUnique(id, intitule, ordre, obligatoire, propositions)
+  C -> S : ajouter(question)
+  S -> S : trierParOrdre()
+  C --> V : question
+  V -> F : actualiser()
+  V -> F : afficherMessage("Question ajoutée.")
+end
+caption Diagramme réalisé avec l'IA
+@enduml

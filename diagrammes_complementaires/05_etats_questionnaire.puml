@@ -1,0 +1,17 @@
+@startuml
+title Diagramme d'états-transitions - Questionnaire
+
+[*] --> EnConstruction : creerQuestionnaire()
+
+state "En construction" as EnConstruction : ouvert = false, aucune réponse\nstructure modifiable par l'auteur
+state "Ouvert" as Ouvert : ouvert = true\naccepte les réponses, structure figée
+state "Fermé" as Ferme : ouvert = false, au moins une réponse\nrésultats consultables, structure figée
+
+EnConstruction --> EnConstruction : ajouter / déplacer / supprimer\n[auteur]
+EnConstruction --> Ouvert : ouvrir()\n[auteur et au moins une question]
+Ouvert --> Ouvert : soumission valide / enregistrer(soumission)
+Ouvert --> EnConstruction : fermer() [aucune réponse reçue]
+Ouvert --> Ferme : fermer() [au moins une réponse reçue]
+Ferme --> Ouvert : ouvrir() [auteur]
+caption Diagramme réalisé avec l'IA
+@enduml

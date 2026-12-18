@@ -1,0 +1,125 @@
+@startuml
+title Complément du diagramme de classes (classes ajoutées pour finir le projet)
+skinparam classAttributeIconSize 0
+
+package modele {
+  abstract class ElementQuestionnaire
+  class SectionComposite
+  class Questionnaire
+  abstract class Question {
+    - obligatoire : boolean
+    + isObligatoire() : boolean
+    + valider(reponses : Map<String, Reponse>) : List<String>
+    + collecterQuestions(out : List<Question>) : void
+    # {abstract} verifierContenu(r : Reponse) : String
+    # verifierSelections(r : Reponse, propositions : List<String>) : String
+  }
+  class QuestionChoixUnique {
+    - propositions : List<String>
+    + getPropositions() : List<String>
+    # verifierContenu(r : Reponse) : String
+  }
+  class QuestionChoixMultiple {
+    - propositions : List<String>
+    + getPropositions() : List<String>
+    # verifierContenu(r : Reponse) : String
+  }
+  class QuestionOuverte {
+    # verifierContenu(r : Reponse) : String
+  }
+  class Reponse {
+    - questionId : String
+    - selections : List<String>
+    - texteLibre : String
+    + estVide() : boolean
+  }
+  class Soumission {
+    - questionnaireId : String
+    - reponses : Map<String, Reponse>
+    + getReponses() : Map<String, Reponse>
+  }
+  class DepotSoumissions {
+    - soumissions : Map<String, List<Soumission>>
+    + enregistrer(s : Soumission) : void
+    + getSoumissions(questionnaireId : String) : List<Soumission>
+    + nombreSoumissions(questionnaireId : String) : int
+  }
+  class DepotQuestionnaires {
+    - questionnaires : Map<String, Questionnaire>
+    + ajouter(q : Questionnaire) : void
+    + rechercher(id : String) : Questionnaire
+    + getQuestionnaires() : List<Questionnaire>
+    + getQuestionnairesOuverts() : List<Questionnaire>
+  }
+  enum TypeQuestion {
+    CHOIX_UNIQUE
+    CHOIX_MULTIPLE
+    OUVERTE
+  }
+}
+
+package controleur {
+  class QuestionnaireControleur {
+    - compteurId : int
+    + creerQuestionnaire(titre : String, description : String, auteur : String) : Questionnaire
+    + ajouterSection(q : Questionnaire, parent : SectionComposite, titre : String, description : String, auteur : String) : SectionComposite
+    + ajouterQuestion(q : Questionnaire, parent : SectionComposite, type : TypeQuestion, intitule : String, obligatoire : boolean, propositions : List<String>, auteur : String) : Question
+    + deplacer(q : Questionnaire, e : ElementQuestionnaire, decalage : int, auteur : String) : void
+    + supprimer(q : Questionnaire, e : ElementQuestionnaire, auteur : String) : void
+    + ouvrir(q : Questionnaire, auteur : String) : void
+    + fermer(q : Questionnaire, auteur : String) : void
+    + soumettreQuestionnaire(q : Questionnaire, reponses : Map<String, Reponse>) : List<String>
+    + soumettre(q : Questionnaire, s : Soumission) : List<String>
+    + genererRapport(q : Questionnaire) : RapportResultats
+    + getEtat(q : Questionnaire) : String
+    - verifierModifiable(q : Questionnaire, auteur : String) : void
+    - trouverParent(section : SectionComposite, e : ElementQuestionnaire) : SectionComposite
+  }
+}
+
+package stats {
+  class CalculateurStats
+  class RapportResultats
+}
+
+package vue {
+  class FenetrePrincipale {
+    + actualiser() : void
+    + afficherMessage(texte : String) : void
+    + afficherErreur(texte : String) : void
+  }
+  class PanneauConception
+  class QuestionnaireVue {
+    - cliquerSoumettre() : void
+    - collecterReponses() : Map<String, Reponse>
+    - afficherErreurs(erreurs : List<String>) : void
+    - afficherConfirmation() : void
+  }
+  class PanneauResultats
+}
+
+ElementQuestionnaire <|-- Question
+ElementQuestionnaire <|-- SectionComposite
+SectionComposite <|-- Questionnaire
+Question <|-- QuestionChoixUnique
+Question <|-- QuestionChoixMultiple
+Question <|-- QuestionOuverte
+Soumission "1" *-- "*" Reponse
+DepotSoumissions "1" o-- "*" Soumission
+DepotQuestionnaires "1" o-- "*" Questionnaire
+
+QuestionnaireControleur --> "1" DepotQuestionnaires
+QuestionnaireControleur --> "1" DepotSoumissions
+QuestionnaireControleur --> "1" CalculateurStats
+QuestionnaireControleur ..> TypeQuestion
+CalculateurStats ..> RapportResultats : crée
+
+FenetrePrincipale *-- PanneauConception
+FenetrePrincipale *-- QuestionnaireVue
+FenetrePrincipale *-- PanneauResultats
+FenetrePrincipale --> QuestionnaireControleur
+PanneauConception --> QuestionnaireControleur
+QuestionnaireVue --> QuestionnaireControleur
+PanneauResultats --> QuestionnaireControleur
+caption Diagramme réalisé avec l'IA
+@enduml
