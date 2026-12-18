@@ -1,6 +1,7 @@
 # Projet COO 2026 : questionnaires en ligne de l'UT2J
 
 L3 MIASHS parcours informatique. Trinôme : ROUMAGNAC Hugo, FAVRE Awa Marie Paulette, MOUDJALOU MOMBO Yowan Steph.
+
 Ps: Un certain GANDA-TE-GREMBOMBO Eric étais avec nous mais nous avons jamais pu prendre contact.
 
 Ce document présente notre démarche, les diagrammes UML dans l'ordre de réalisation qui nous à paru le plus adapté pour faire la modélisation ainsi que le code.
